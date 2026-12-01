@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 import imgHeroBg from "../assets/logo/contact.jpg";
 import SEO from "../components/SEO";
+import { MdAccessTime, MdArrowForward, MdAutorenew, MdCall, MdCheck, MdClose, MdDirections, MdEmail, MdLocationOn, MdOpenInNew, MdSecurity, MdSend } from "react-icons/md";
 
 /* ── in-view hook ── */
 function useInView(threshold = 0.12) {
@@ -43,9 +44,7 @@ function FadeIn({ children, delay = 0, className = "" }) {
 const contactDetails = [
   {
     icon: (
-      <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
-        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
-      </svg>
+      <MdLocationOn className="w-5 h-5 text-eldec-icon" />
     ),
     label: "Office Location",
     value: "5th Floor Room 5A, Timschack House, Ngong Road, Dagoretti",
@@ -54,9 +53,7 @@ const contactDetails = [
   },
   {
     icon: (
-      <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
-        <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
-      </svg>
+      <MdEmail className="w-5 h-5 text-eldec-icon" />
     ),
     label: "Email Address",
     value: "designs@eldecengineering.com",
@@ -65,9 +62,7 @@ const contactDetails = [
   },
   {
     icon: (
-      <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
-        <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
-      </svg>
+      <MdCall className="w-5 h-5 text-eldec-icon" />
     ),
     label: "Phone Number",
     value: "+254 721 387 121",
@@ -76,9 +71,7 @@ const contactDetails = [
   },
   {
     icon: (
-      <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
-        <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z" />
-      </svg>
+      <MdAccessTime className="w-5 h-5 text-eldec-icon" />
     ),
     label: "Working Hours",
     value: "Mon – Fri: 8AM – 6PM",
@@ -110,7 +103,8 @@ const initialForm = {
 /* ── Find Us: office directions ── */
 const MAP_QUERY = "Timschack House, Ngong Road, Dagoretti, Nairobi";
 const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(MAP_QUERY)}`;
-const mapEmbedSrc = `https://maps.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&z=15&output=embed`;
+const mapLargeUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(MAP_QUERY)}`;
+const mapEmbedSrc = `https://maps.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&z=17&output=embed`;
 
 const routeSteps = [
   {
@@ -185,10 +179,10 @@ export default function Contact() {
   };
 
   const inputBase =
-    "w-full font-body text-sm text-[#0D2137] bg-[#F8F4F0] border border-[#0D2137]/15 px-4 py-3.5 outline-none transition-all duration-300 placeholder:text-[#0D2137]/30 focus:border-[#8B1A1A] focus:bg-white";
+    "w-full font-body text-sm text-eldec-navy bg-eldec-light border border-eldec-navy/15 px-4 py-3.5 outline-none transition-all duration-300 placeholder:text-eldec-navy focus:border-eldec-red focus:bg-white";
 
   return (
-    <main className="bg-[#F8F4F0] overflow-x-hidden">
+    <main className="bg-eldec-light overflow-x-hidden">
       <SEO
         title="Contact ELDEC Limited | Nairobi Electrical Engineering Consultancy"
         description="Get in touch with ELDEC Limited for electrical design, EV charging, solar, and ELV consultancy. Visit us at Timschack House, Ngong Road, Dagoretti, Nairobi."
@@ -215,7 +209,7 @@ export default function Contact() {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(105deg, rgba(13,33,55,0.98) 0%, rgba(13,33,55,0.85) 40%, rgba(139,26,26,0.3) 100%)",
+              "linear-gradient(105deg, rgb(var(--eldec-navy-rgb)/0.98) 0%, rgb(var(--eldec-navy-rgb)/0.85) 40%, rgb(var(--eldec-red-rgb)/0.3) 100%)",
           }}
         />
 
@@ -224,13 +218,13 @@ export default function Contact() {
           className="absolute inset-0 opacity-[0.05]"
           style={{
             backgroundImage:
-              "linear-gradient(rgba(255,255,255,1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,1) 1px, transparent 1px)",
+              "linear-gradient(rgb(var(--eldec-white-rgb)/1) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--eldec-white-rgb)/1) 1px, transparent 1px)",
             backgroundSize: "60px 60px",
           }}
         />
 
         {/* Crimson left-edge accent bar */}
-        <div className="absolute top-0 left-0 h-full w-[4px] bg-[#8B1A1A] z-20" />
+        <div className="absolute top-0 left-0 h-full w-[4px] bg-eldec-red z-20" />
 
         {/* Floating particles effect */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -264,10 +258,10 @@ export default function Contact() {
             className="flex items-center gap-4 mb-8"
             style={{ animation: "fadeDown 0.7s ease both" }}
           >
-            <span className="w-10 h-[2px] bg-[#8B1A1A]" />
+            <span className="w-10 h-[2px] bg-eldec-red" />
             <span
-              className="font-sans text-[12px] md:text-[14px] tracking-[0.3em] uppercase text-[#F59E0B] font-bold"
-              style={{ textShadow: "0 2px 4px rgba(0,0,0,0.5)" }}
+              className="font-sans text-[12px] md:text-[14px] tracking-[0.3em] uppercase text-eldec-amber font-bold"
+              style={{ textShadow: "0 2px 4px rgb(var(--eldec-black-rgb)/0.5)" }}
             >
               Get in Touch
             </span>
@@ -279,11 +273,11 @@ export default function Contact() {
             style={{
               fontSize: "clamp(48px, 9vw, 110px)",
               animation: "fadeUp 0.8s ease 0.1s both",
-              textShadow: "0 10px 30px rgba(0,0,0,0.3)",
+              textShadow: "0 10px 30px rgb(var(--eldec-black-rgb)/0.3)",
             }}
           >
             Start Your <br />
-            <span className="text-[#8B1A1A]">Project</span> <br />
+            <span className="text-eldec-red">Project</span> <br />
           
             <span className="text-white/90">With Us</span>
           </h1>
@@ -296,14 +290,14 @@ export default function Contact() {
               lineHeight: "1.6",
               fontWeight: "400",
               letterSpacing: "0.015em",
-              borderLeft: "2px solid rgba(139, 26, 26, 0.5)",
+              borderLeft: "2px solid rgb(var(--eldec-red-rgb)/0.5)",
               paddingLeft: "20px",
             }}
           >
             <span className="font-bold text-white">ELDEC Limited</span> Tell 
             us about your electrical engineering project and our team will
             get back to you within 24 hours.
-            <span className="text-[#F59E0B] font-medium">
+            <span className="text-eldec-amber font-medium">
               {" "}
               built to international standards, every time.
             </span>
@@ -316,17 +310,17 @@ export default function Contact() {
           >
             <a
               href="#contact-form"
-              className="group relative font-sans text-[12px] tracking-widest uppercase bg-[#8B1A1A] text-white px-10 py-5 hover:bg-[#a61f1f] transition-all duration-300 active:scale-95 shadow-lg font-bold overflow-hidden"
+              className="group relative font-sans text-[12px] tracking-widest uppercase bg-eldec-red text-white px-10 py-5 hover:bg-eldec-red-light transition-all duration-300 active:scale-95 shadow-lg font-bold overflow-hidden"
             >
               <span className="relative z-10">Start a Project</span>
               <span className="absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
-              <span className="absolute inset-0 flex items-center justify-center text-[#8B1A1A] translate-y-[-100%] group-hover:translate-y-0 transition-transform duration-300">
-                Start a Project →
+              <span className="absolute inset-0 flex items-center justify-center text-eldec-red translate-y-[-100%] group-hover:translate-y-0 transition-transform duration-300">
+                Start a Project <MdArrowForward className="inline-block w-4 h-4 ml-1 align-text-bottom text-eldec-icon-strong" />
               </span>
             </a>
             <a
               href="mailto:designs@eldecengineering.com"
-              className="font-sans text-[12px] tracking-widest uppercase border border-white/60 text-white px-10 py-5 transition-all duration-300 hover:border-[#F59E0B] hover:text-[#F59E0B] backdrop-blur-sm font-bold hover:scale-105"
+              className="font-sans text-[12px] tracking-widest uppercase border border-white/60 text-white px-10 py-5 transition-all duration-300 hover:border-eldec-amber hover:text-eldec-amber backdrop-blur-sm font-bold hover:scale-105"
             >
               Email Us Directly
             </a>
@@ -342,34 +336,32 @@ export default function Contact() {
       </section>
 
       {/* ══ MAIN CONTENT ══ */}
-      <section id="contact-form" className="py-24 bg-[#F8F4F0]">
+      <section id="contact-form" className="py-24 bg-eldec-light">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid lg:grid-cols-12 gap-16">
 
             {/* ── FORM — 7 cols ── */}
             <div className="lg:col-span-7">
               <FadeIn>
-                <div className="bg-white border border-[#0D2137]/10 p-8 md:p-12 shadow-xl">
-                  <h2 className="font-heading text-3xl font-bold text-[#0D2137] mb-2">
+                <div className="bg-white border border-eldec-navy/10 p-8 md:p-12 shadow-xl">
+                  <h2 className="font-heading text-3xl font-bold text-eldec-navy mb-2">
                     Send Us a Message
                   </h2>
-                  <p className="font-body text-[#0D2137] text-sm mb-8">
+                  <p className="font-body text-eldec-navy text-sm mb-8">
                     Fill in the form below and we'll respond within 24 hours.
                   </p>
 
                   {/* Success */}
                   {status === "success" && (
-                    <div className="bg-[#EAF3DE] border border-[#97C459] p-6 mb-8 flex items-start gap-4 animate-fadeIn">
-                      <div className="w-10 h-10 bg-[#3B6D11] flex items-center justify-center flex-shrink-0">
-                        <svg viewBox="0 0 24 24" fill="white" className="w-5 h-5">
-                          <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
-                        </svg>
+                    <div className="bg-eldec-success-soft border border-eldec-success-border p-6 mb-8 flex items-start gap-4 animate-fadeIn">
+                      <div className="w-10 h-10 bg-eldec-icon-bg flex items-center justify-center flex-shrink-0">
+                        <MdCheck className="w-5 h-5 text-eldec-icon" />
                       </div>
                       <div>
-                        <p className="font-heading text-lg font-bold text-[#3B6D11] mb-1">
+                        <p className="font-heading text-lg font-bold text-eldec-success mb-1">
                           Message Sent Successfully
                         </p>
-                        <p className="font-body text-[#3B6D11]/80 text-sm leading-relaxed">
+                        <p className="font-body text-eldec-success/80 text-sm leading-relaxed">
                           Thank you for reaching out. Our engineering team will
                           review your enquiry and respond within 24 hours.
                         </p>
@@ -379,17 +371,15 @@ export default function Contact() {
 
                   {/* Error */}
                   {status === "error" && (
-                    <div className="bg-[#FCEBEB] border border-[#F09595] p-6 mb-8 flex items-start gap-4 animate-fadeIn">
-                      <div className="w-10 h-10 bg-[#A32D2D] flex items-center justify-center flex-shrink-0">
-                        <svg viewBox="0 0 24 24" fill="white" className="w-5 h-5">
-                          <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
-                        </svg>
+                    <div className="bg-eldec-error-soft border border-eldec-error-border p-6 mb-8 flex items-start gap-4 animate-fadeIn">
+                      <div className="w-10 h-10 bg-eldec-icon-bg flex items-center justify-center flex-shrink-0">
+                        <MdClose className="w-5 h-5 text-eldec-icon" />
                       </div>
                       <div>
-                        <p className="font-heading text-lg font-bold text-[#A32D2D] mb-1">
+                        <p className="font-heading text-lg font-bold text-eldec-error mb-1">
                           Something Went Wrong
                         </p>
-                        <p className="font-body text-[#A32D2D]/80 text-sm">
+                        <p className="font-body text-eldec-error/80 text-sm">
                           Please try again or email us directly at
                           designs@eldecengineering.com
                         </p>
@@ -401,8 +391,8 @@ export default function Contact() {
                     {/* Name + Email */}
                     <div className="grid sm:grid-cols-2 gap-4 mb-4">
                       <div>
-                        <label className="font-sans text-xs tracking-widest uppercase text-[#0D2137]/50 block mb-2">
-                          Full Name <span className="text-[#8B1A1A]">*</span>
+                        <label className="font-sans text-xs tracking-widest uppercase text-eldec-navy block mb-2">
+                          Full Name <span className="text-eldec-red">*</span>
                         </label>
                         <input
                           type="text"
@@ -410,15 +400,15 @@ export default function Contact() {
                           value={form.name}
                           onChange={handleChange}
                           placeholder="John Kamau"
-                          className={`${inputBase} ${errors.name ? "border-red-400 bg-red-50" : ""}`}
+                          className={`${inputBase} ${errors.name ? "border-eldec-error-border bg-eldec-error-soft" : ""}`}
                         />
                         {errors.name && (
-                          <p className="font-sans text-xs text-red-500 mt-1">{errors.name}</p>
+                          <p className="font-sans text-xs text-eldec-error mt-1">{errors.name}</p>
                         )}
                       </div>
                       <div>
-                        <label className="font-sans text-xs tracking-widest uppercase text-[#0D2137]/50 block mb-2">
-                          Email Address <span className="text-[#8B1A1A]">*</span>
+                        <label className="font-sans text-xs tracking-widest uppercase text-eldec-navy block mb-2">
+                          Email Address <span className="text-eldec-red">*</span>
                         </label>
                         <input
                           type="email"
@@ -426,10 +416,10 @@ export default function Contact() {
                           value={form.email}
                           onChange={handleChange}
                           placeholder="john@company.com"
-                          className={`${inputBase} ${errors.email ? "border-red-400 bg-red-50" : ""}`}
+                          className={`${inputBase} ${errors.email ? "border-eldec-error-border bg-eldec-error-soft" : ""}`}
                         />
                         {errors.email && (
-                          <p className="font-sans text-xs text-red-500 mt-1">{errors.email}</p>
+                          <p className="font-sans text-xs text-eldec-error mt-1">{errors.email}</p>
                         )}
                       </div>
                     </div>
@@ -437,7 +427,7 @@ export default function Contact() {
                     {/* Phone + Company */}
                     <div className="grid sm:grid-cols-2 gap-4 mb-4">
                       <div>
-                        <label className="font-sans text-xs tracking-widest uppercase text-[#0D2137]/50 block mb-2">
+                        <label className="font-sans text-xs tracking-widest uppercase text-eldec-navy block mb-2">
                           Phone Number
                         </label>
                         <input
@@ -450,7 +440,7 @@ export default function Contact() {
                         />
                       </div>
                       <div>
-                        <label className="font-sans text-xs tracking-widest uppercase text-[#0D2137]/50 block mb-2">
+                        <label className="font-sans text-xs tracking-widest uppercase text-eldec-navy block mb-2">
                           Company / Organisation
                         </label>
                         <input
@@ -466,7 +456,7 @@ export default function Contact() {
 
                     {/* Enquiry type */}
                     <div className="mb-4">
-                      <label className="font-sans text-xs tracking-widest uppercase text-[#0D2137]/50 block mb-2">
+                      <label className="font-sans text-xs tracking-widest uppercase text-eldec-navy block mb-2">
                         Type of Enquiry
                       </label>
                       <select
@@ -484,8 +474,8 @@ export default function Contact() {
 
                     {/* Message */}
                     <div className="mb-8">
-                      <label className="font-sans text-xs tracking-widest uppercase text-[#0D2137]/50 block mb-2">
-                        Project Details / Message <span className="text-[#8B1A1A]">*</span>
+                      <label className="font-sans text-xs tracking-widest uppercase text-eldec-navy block mb-2">
+                        Project Details / Message <span className="text-eldec-red">*</span>
                       </label>
                       <textarea
                         name="message"
@@ -493,10 +483,10 @@ export default function Contact() {
                         onChange={handleChange}
                         rows={6}
                         placeholder="Briefly describe your project, location, scope of work and any specific requirements..."
-                        className={`${inputBase} resize-none ${errors.message ? "border-red-400 bg-red-50" : ""}`}
+                        className={`${inputBase} resize-none ${errors.message ? "border-eldec-error-border bg-eldec-error-soft" : ""}`}
                       />
                       {errors.message && (
-                        <p className="font-sans text-xs text-red-500 mt-1">{errors.message}</p>
+                        <p className="font-sans text-xs text-eldec-error mt-1">{errors.message}</p>
                       )}
                     </div>
 
@@ -504,28 +494,23 @@ export default function Contact() {
                     <button
                       type="submit"
                       disabled={status === "sending"}
-                      className="w-full font-sans text-sm tracking-widest uppercase bg-[#8B1A1A] text-white py-4 hover:bg-[#6e1515] transition-all duration-300 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-3"
+                      className="w-full font-sans text-sm tracking-widest uppercase bg-eldec-red text-white py-4 hover:bg-eldec-red-dark transition-all duration-300 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-3"
                     >
                       {status === "sending" ? (
                         <>
-                          <svg className="animate-spin w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                            <circle cx="12" cy="12" r="10" strokeOpacity="0.25" />
-                            <path d="M12 2a10 10 0 0 1 10 10" strokeLinecap="round" />
-                          </svg>
+                          <MdAutorenew className="animate-spin w-4 h-4 text-eldec-icon" aria-hidden="true" />
                           Sending...
                         </>
                       ) : (
                         <>
                           Send Message
-                          <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
-                            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
-                          </svg>
+                          <MdSend className="w-4 h-4 text-eldec-icon" />
                         </>
                       )}
                     </button>
 
-                    <p className="font-body text-[#0D2137]/50 text-xs mt-4 text-center">
-                      Fields marked <span className="text-[#8B1A1A]">*</span> are required.
+                    <p className="font-body text-eldec-navy text-xs mt-4 text-center">
+                      Fields marked <span className="text-eldec-red">*</span> are required.
                       Your information is kept strictly confidential.
                     </p>
                   </form>
@@ -538,31 +523,31 @@ export default function Contact() {
 
               {/* Contact info — Navy background */}
               <FadeIn delay={100}>
-                <div className="bg-[#0D2137] p-8 shadow-xl">
-                  <h3 className="font-sans text-xs tracking-[0.2em] uppercase text-[#F59E0B] mb-7">
+                <div className="bg-eldec-navy p-8 shadow-xl">
+                  <h3 className="font-sans text-xs tracking-[0.2em] uppercase text-eldec-amber mb-7">
                     Contact Information
                   </h3>
                   <div className="space-y-6">
                     {contactDetails.map(({ icon, label, value, sub, link }) => (
                       <div key={label} className="flex items-start gap-4 group">
-                        <div className="w-10 h-10 bg-[#8B1A1A] flex items-center justify-center flex-shrink-0 text-white group-hover:scale-110 transition-transform duration-300">
+                        <div className="w-10 h-10 bg-eldec-icon-bg border border-eldec-icon/40 flex items-center justify-center flex-shrink-0 text-eldec-icon group-hover:scale-110 transition-transform duration-300">
                           {icon}
                         </div>
                         <div>
-                          <p className="font-sans text-xs tracking-wider uppercase text-white/70 mb-0.5">
+                          <p className="font-sans text-xs tracking-wider uppercase text-white/90 mb-0.5">
                             {label}
                           </p>
                           {link ? (
                             <a
                               href={link}
-                              className="font-body text-white text-sm hover:text-[#F59E0B] transition-colors duration-300"
+                              className="font-body text-white text-sm hover:text-eldec-amber transition-colors duration-300"
                             >
                               {value}
                             </a>
                           ) : (
                             <p className="font-body text-white text-sm">{value}</p>
                           )}
-                          <p className="font-body text-white/70 text-xs mt-0.5">{sub}</p>
+                          <p className="font-body text-white/90 text-xs mt-0.5">{sub}</p>
                         </div>
                       </div>
                     ))}
@@ -572,8 +557,8 @@ export default function Contact() {
 
               {/* What happens next — White card on cream */}
               <FadeIn delay={180}>
-                <div className="border border-[#0D2137]/10 bg-white p-8 shadow-xl">
-                  <h3 className="font-sans text-xs tracking-[0.2em] uppercase text-[#8B1A1A] mb-6">
+                <div className="border border-eldec-navy/10 bg-white p-8 shadow-xl">
+                  <h3 className="font-sans text-xs tracking-[0.2em] uppercase text-eldec-red mb-6">
                     What Happens Next
                   </h3>
                   <div className="space-y-5">
@@ -584,12 +569,12 @@ export default function Contact() {
                       { step: "04", title: "Project kickoff",           desc: "On your approval, we mobilise our team and begin work." },
                     ].map(({ step, title, desc }) => (
                       <div key={step} className="flex gap-4 group">
-                        <span className="font-heading text-2xl font-bold text-[#8B1A1A]/20 leading-none flex-shrink-0 w-8 group-hover:text-[#8B1A1A]/40 transition-colors">
+                        <span className="font-heading text-2xl font-bold text-eldec-red/20 leading-none flex-shrink-0 w-8 group-hover:text-eldec-red/40 transition-colors">
                           {step}
                         </span>
                         <div>
-                          <p className="font-sans text-sm font-medium text-[#0D2137] mb-1">{title}</p>
-                          <p className="font-body text-[#0D2137]/60 text-xs leading-relaxed">{desc}</p>
+                          <p className="font-sans text-sm font-medium text-eldec-navy mb-1">{title}</p>
+                          <p className="font-body text-eldec-navy text-xs leading-relaxed">{desc}</p>
                         </div>
                       </div>
                     ))}
@@ -599,24 +584,22 @@ export default function Contact() {
 
               {/* Standards badge — Red background */}
               <FadeIn delay={240}>
-                <div className="bg-[#8B1A1A] p-8 relative overflow-hidden shadow-xl">
+                <div className="bg-eldec-red p-8 relative overflow-hidden shadow-xl">
                   <div
                     className="absolute inset-0 opacity-10"
                     style={{
-                      backgroundImage: "repeating-linear-gradient(-45deg,#fff 0,#fff 1px,transparent 0,transparent 50%)",
+                      backgroundImage: "repeating-linear-gradient(-45deg,var(--eldec-white) 0,var(--eldec-white) 1px,transparent 0,transparent 50%)",
                       backgroundSize: "16px 16px",
                     }}
                   />
                   <div className="relative z-10">
                     <div className="w-12 h-12 border-2 border-white/40 flex items-center justify-center mb-5 group hover:scale-110 transition-transform duration-300">
-                      <svg viewBox="0 0 24 24" fill="white" className="w-6 h-6">
-                        <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z" />
-                      </svg>
+                      <MdSecurity className="w-6 h-6 text-eldec-icon" />
                     </div>
                     <p className="font-heading text-xl font-bold text-white mb-2 leading-snug">
                       Compliant Engineering. Every Time.
                     </p>
-                    <p className="font-body text-white/70 text-sm leading-relaxed">
+                    <p className="font-body text-white/90 text-sm leading-relaxed">
                       All ELDEC designs and installations comply with BS 7671,
                       IEC 60364, KS 662 and other applicable international standards.
                     </p>
@@ -629,12 +612,12 @@ export default function Contact() {
       </section>
 
       {/* ══ FIND US — Map & Directions ══ */}
-      <section className="py-24 bg-[#0D2137]">
+      <section className="py-24 bg-eldec-navy">
         <div className="max-w-7xl mx-auto px-6">
           <FadeIn>
             <div className="flex items-center gap-4 mb-4">
-              <span className="w-10 h-[2px] bg-[#8B1A1A]" />
-              <span className="font-sans text-[12px] md:text-[14px] tracking-[0.3em] uppercase text-[#F59E0B] font-bold">
+              <span className="w-10 h-[2px] bg-eldec-red" />
+              <span className="font-sans text-[12px] md:text-[14px] tracking-[0.3em] uppercase text-eldec-amber font-bold">
                 Find Us
               </span>
             </div>
@@ -647,11 +630,11 @@ export default function Contact() {
             {/* ── Address + directions — 5 cols ── */}
             <div className="lg:col-span-5">
               <FadeIn delay={80}>
-                <div className="bg-[#F8F4F0] border-l-4 border-[#8B1A1A] p-8">
-                  <p className="font-sans text-xs tracking-widest uppercase text-[#8B1A1A] mb-3">
+                <div className="bg-eldec-light border-l-4 border-eldec-red p-8">
+                  <p className="font-sans text-xs tracking-widest uppercase text-eldec-red mb-3">
                     Office Address
                   </p>
-                  <p className="font-body text-[#0D2137] text-lg leading-relaxed">
+                  <p className="font-body text-eldec-navy text-lg leading-relaxed">
                     5th Floor, Room 5A, Timschack House
                     <br />
                     Ngong Road, Dagoretti
@@ -662,11 +645,9 @@ export default function Contact() {
                     href={directionsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-6 inline-flex items-center gap-2 font-sans text-xs tracking-widest uppercase bg-[#0D2137] text-white px-6 py-3.5 hover:bg-[#8B1A1A] transition-all duration-300 font-bold"
+                    className="mt-6 inline-flex items-center gap-2 font-sans text-xs tracking-widest uppercase bg-eldec-navy text-white px-6 py-3.5 hover:bg-eldec-red transition-all duration-300 font-bold"
                   >
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="w-4 h-4">
-                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
+                    <MdDirections className="w-5 h-5 text-eldec-icon" />
                     Get Directions
                   </a>
                 </div>
@@ -676,14 +657,14 @@ export default function Contact() {
                 {routeSteps.map((step, i) => (
                   <FadeIn key={step.label} delay={140 + i * 60}>
                     <div className={`flex gap-4 pb-6 ${i < routeSteps.length - 1 ? "border-b border-white/10" : ""}`}>
-                      <span className="font-sans text-xs text-[#F59E0B] pt-0.5 flex-shrink-0 w-6">
+                      <span className="flex-shrink-0 w-8 h-8 rounded-full border border-eldec-amber text-eldec-amber font-sans text-xs font-bold flex items-center justify-center">
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <div>
                         <p className="font-sans text-sm font-bold text-white mb-1.5">
                           {step.label}
                         </p>
-                        <p className="font-body text-white/70 text-sm leading-relaxed">
+                        <p className="font-body text-white/90 text-sm leading-relaxed">
                           {step.text}
                         </p>
                       </div>
@@ -696,16 +677,31 @@ export default function Contact() {
             {/* ── Map — 7 cols ── */}
             <div className="lg:col-span-7">
               <FadeIn delay={120}>
-                <div className="relative border border-white/15 shadow-xl" style={{ minHeight: 480 }}>
+                <div className="relative border-2 border-eldec-amber/60 shadow-xl" style={{ minHeight: 480 }}>
                   <iframe
                     title="ELDEC office location — Timschack House, Ngong Road, Dagoretti"
                     src={mapEmbedSrc}
                     width="100%"
                     height="100%"
-                    style={{ border: 0, position: "absolute", inset: 0, filter: "grayscale(0.25) contrast(1.05)" }}
+                    style={{ border: 0, position: "absolute", inset: 0 }}
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
                   />
+                  <div className="absolute top-4 left-4 right-4 sm:right-auto sm:max-w-xs bg-white shadow-lg border-l-4 border-eldec-red p-4 flex items-start gap-3 pointer-events-none">
+                    <MdLocationOn className="w-6 h-6 text-eldec-icon-strong flex-shrink-0" />
+                    <div>
+                      <p className="font-sans text-sm font-bold text-eldec-navy">ELDEC Limited</p>
+                      <p className="font-body text-xs text-eldec-navy leading-snug">5th Floor, Room 5A, Timschack House, Ngong Road, Dagoretti, Nairobi</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="mt-4 flex flex-wrap gap-3">
+                  <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-sans text-xs tracking-widest uppercase bg-eldec-red text-white px-6 py-3.5 hover:bg-eldec-red-dark transition-all duration-300 font-bold">
+                    <MdDirections className="w-5 h-5 text-eldec-icon" /> Get Directions
+                  </a>
+                  <a href={mapLargeUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-sans text-xs tracking-widest uppercase border border-white/30 text-white px-6 py-3.5 hover:bg-white/10 transition-all duration-300 font-bold">
+                    <MdOpenInNew className="w-4 h-4 text-eldec-icon" /> View Larger Map
+                  </a>
                 </div>
               </FadeIn>
             </div>

@@ -82,15 +82,15 @@ export default function SolarMiniGrids() {
       <div ref={rootRef} className="mg-page">
       <style>{`
         .mg-page {
-          --sand:#FBF6EC; --cream:#FFFFFF; --paper:#FFFDF6;
-          --ink:#16243C; --ink2:#3A465E; --muted:#7A7361;
-          --line:#EADFCB; --line2:#DBCEB4;
-          --amber:#D9821F; --gold:#E8A33D; --sun:#F4A72A;
-          --crimson:#9E1B32;
-          --skyTop:#DCE8F1; --skyMid:#F4E7C9; --skyLow:#FBE0B4;
-          --serif:Cambria,"Cambria Math","Hoefler Text","Liberation Serif",Georgia,"Times New Roman",serif;
-          --mono:"IBM Plex Mono",ui-monospace,monospace; --eldec-orange:#EA7A1B;
-          --maxw:1200px;
+          --sand:var(--eldec-light); --cream:var(--eldec-white); --paper:var(--eldec-paper);
+          --ink:var(--eldec-navy); --ink2:var(--eldec-muted); --muted:var(--eldec-muted);
+          --line:var(--eldec-line); --line2:var(--eldec-line-strong);
+          --amber:var(--eldec-amber); --gold:var(--eldec-amber); --sun:var(--eldec-amber);
+          --crimson:var(--eldec-red);
+          --skyTop:var(--eldec-sky-top); --skyMid:var(--eldec-sky-mid); --skyLow:var(--eldec-sky-low);
+          --serif:var(--font-body);
+          --mono:var(--font-mono); --eldec-orange:var(--eldec-amber);
+          --maxw:var(--container-max);
           background:var(--sand);
           color:var(--ink);
           font-family:var(--serif);
@@ -99,9 +99,9 @@ export default function SolarMiniGrids() {
           -webkit-font-smoothing:antialiased;
         }
         .mg-page *{box-sizing:border-box}
-        .mg-page ::selection{background:var(--gold);color:#fff}
+        .mg-page ::selection{background:var(--gold);color:var(--eldec-white)}
         .mg-page .wrap{max-width:var(--maxw);margin:0 auto;padding:0 40px}
-        .mg-page h1,.mg-page h2,.mg-page h3{font-family:var(--serif);font-weight:700;line-height:1.08;margin:0;letter-spacing:-.005em}
+        .mg-page h1,.mg-page h2,.mg-page h3{font-family:var(--font-heading);font-weight:700;line-height:1.08;margin:0;letter-spacing:-.005em}
         .mg-page h1,.mg-page h2,.mg-page h3,.mg-page h4{text-transform:capitalize}
         .mg-page .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);font-weight:600}
         .mg-page .mono{font-family:var(--mono)}
@@ -115,7 +115,7 @@ export default function SolarMiniGrids() {
         .mg-page .hero h1 em{font-style:normal;color:var(--amber)}
         .mg-page .hero .lede{font-size:clamp(17px,1.8vw,21px);max-width:52ch;margin:26px 0 0;color:var(--ink2)}
         .mg-page .hero .chips{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 0}
-        .mg-page .chip{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--ink);background:rgba(255,255,255,.6);
+        .mg-page .chip{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--ink);background:rgb(var(--eldec-white-rgb)/.6);
           border:1px solid var(--line2);border-radius:2px;padding:7px 13px}
         .mg-page .chip b{color:var(--amber);font-weight:600}
         .mg-page .heroscene{position:relative;z-index:2;margin-top:16px;height:250px;width:100%}
@@ -125,7 +125,7 @@ export default function SolarMiniGrids() {
         .mg-page .arc{fill:none;stroke:var(--amber);stroke-width:2;stroke-dasharray:5 7;stroke-dashoffset:1;transition:stroke-dashoffset 2s ease .2s;opacity:.7}
         .mg-page .heroscene.in .arc{stroke-dashoffset:0}
         .mg-page .scene{fill:none;stroke:var(--ink);stroke-width:1.7}
-        .mg-page .scene .fillpv{fill:#1d3252;stroke:none;opacity:.92}
+        .mg-page .scene .fillpv{fill:var(--eldec-viz-navy-mid);stroke:none;opacity:.92}
         .mg-page .scenefade{opacity:0;transform:translateY(14px);transition:opacity .9s ease .5s,transform .9s ease .5s}
         .mg-page .heroscene.in .scenefade{opacity:1;transform:none}
         .mg-page .sunwrap{opacity:0;transform:translateY(20px);transition:opacity 1.2s ease,transform 1.6s cubic-bezier(.2,.7,.3,1)}
@@ -138,28 +138,28 @@ export default function SolarMiniGrids() {
         .mg-page .lead{color:var(--ink2);max-width:60ch;margin:14px 0 0;font-size:18px}
 
         /* day-cycle band */
-        .mg-page .day{background:var(--ink);color:#EAF0F8}
+        .mg-page .day{background:var(--ink);color:var(--eldec-viz-sky-soft)}
         .mg-page .day .eyebrow{color:var(--gold)}
-        .mg-page .day h2{color:#fff}
-        .mg-page .day .lead{color:#B7C4D6}
-        .mg-page .daychart{margin:22px 0 22px;background:#13233c;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:18px 18px 8px}
+        .mg-page .day h2{color:var(--eldec-white)}
+        .mg-page .day .lead{color:var(--eldec-viz-steel-soft)}
+        .mg-page .daychart{margin:22px 0 22px;background:var(--eldec-viz-navy-deep);border:1px solid rgb(var(--eldec-white-rgb)/.08);border-radius:8px;padding:18px 18px 8px}
         .mg-page .daychart svg{width:100%;height:auto;display:block}
         .mg-page .dc-area{fill:url(#gGen);opacity:.9}
         .mg-page .dc-areawrap{transform:scaleX(0);transform-origin:left center;transition:transform 1.5s cubic-bezier(.5,.05,.2,1)}
         .mg-page .daychart.in .dc-areawrap{transform:scaleX(1)}
-        .mg-page .dc-soc{fill:none;stroke:#5BC2A8;stroke-width:2.4;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.7s ease .4s}
+        .mg-page .dc-soc{fill:none;stroke:var(--eldec-viz-mint-soft);stroke-width:2.4;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.7s ease .4s}
         .mg-page .daychart.in .dc-soc{stroke-dashoffset:0}
-        .mg-page .dc-axis{stroke:rgba(255,255,255,.16)}
-        .mg-page .dc-lbl{font-family:var(--mono);font-size:10.5px;fill:#8FA3BC}
-        .mg-page .phases{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.1);border-radius:8px;overflow:hidden}
+        .mg-page .dc-axis{stroke:rgb(var(--eldec-white-rgb)/.16)}
+        .mg-page .dc-lbl{font-family:var(--mono);font-size:10.5px;fill:var(--eldec-viz-steel)}
+        .mg-page .phases{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgb(var(--eldec-white-rgb)/.1);border:1px solid rgb(var(--eldec-white-rgb)/.1);border-radius:8px;overflow:hidden}
         .mg-page .phase{background:var(--ink);padding:22px 20px}
         .mg-page .phase .t{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--gold);text-transform:uppercase}
-        .mg-page .phase h3{font-size:19px;margin:10px 0 8px;color:#fff;font-weight:700}
-        .mg-page .phase p{margin:0;font-size:14.5px;color:#AEBCCF;line-height:1.55}
+        .mg-page .phase h3{font-size:19px;margin:10px 0 8px;color:var(--eldec-white);font-weight:700}
+        .mg-page .phase p{margin:0;font-size:14.5px;color:var(--eldec-viz-steel-light);line-height:1.55}
 
         /* stats */
         .mg-page .statwrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:26px}
-        .mg-page .stat{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:26px 22px;box-shadow:0 12px 30px -22px rgba(60,40,10,.4)}
+        .mg-page .stat{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:26px 22px;box-shadow:0 12px 30px -22px rgb(var(--eldec-navy-rgb)/.4)}
         .mg-page .stat .cap{font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
         .mg-page .stat .big{font-size:46px;font-weight:700;line-height:1;margin:10px 0 6px;color:var(--ink);letter-spacing:-.02em}
         .mg-page .stat .big .u{font-size:16px;color:var(--amber);margin-left:4px;font-family:var(--mono)}
@@ -185,20 +185,21 @@ export default function SolarMiniGrids() {
         .mg-page .ledger .ap{color:var(--ink2);font-size:14.5px}
 
         /* sectors */
-        .mg-page .sectors{background:var(--ink);color:#EAF0F8}
-        .mg-page .sectors h2{color:#fff}
+        .mg-page .sectors{background:var(--ink);color:var(--eldec-viz-sky-soft)}
+        .mg-page .sectors h2{color:var(--eldec-white)}
         .mg-page .sectors .eyebrow{color:var(--gold)}
-        .mg-page .sectors .lead{color:#B7C4D6}
-        .mg-page .scards{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.1);border-radius:8px;overflow:hidden;margin-top:26px}
+        .mg-page .sectors .lead{color:var(--eldec-viz-steel-soft)}
+        .mg-page .scards{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgb(var(--eldec-white-rgb)/.1);border:1px solid rgb(var(--eldec-white-rgb)/.1);border-radius:8px;overflow:hidden;margin-top:26px}
         .mg-page .scard{background:var(--ink);padding:26px 22px;min-height:172px}
-        .mg-page .scard .n{font-family:var(--mono);font-size:12px;color:#7E92AC}
-        .mg-page .scard h4{font-size:20px;margin:14px 0 8px;color:#fff;font-weight:700}
-        .mg-page .scard p{margin:0;font-size:14px;color:#AEBCCF}
+        .mg-page .scard .n{font-family:var(--mono);font-size:12px;color:var(--eldec-viz-steel-dark)}
+        .mg-page .scard h4{font-size:20px;margin:14px 0 8px;color:var(--eldec-white);font-weight:700}
+        .mg-page .scard p{margin:0;font-size:14px;color:var(--eldec-viz-steel-light)}
 
         .mg-page .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
         .mg-page .reveal.in{opacity:1;transform:none}
 
         @media(max-width:900px){
+          .mg-page .ledger{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
           .mg-page .wrap{padding:0 22px}
           .mg-page .statwrap{grid-template-columns:1fr 1fr}
           .mg-page .phases{grid-template-columns:1fr 1fr}
@@ -311,8 +312,8 @@ export default function SolarMiniGrids() {
             <svg viewBox="0 0 1000 230" aria-hidden="true">
               <defs>
                 <linearGradient id="gGen" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stopColor="#F4A72A" stopOpacity=".95" />
-                  <stop offset="1" stopColor="#F4A72A" stopOpacity=".12" />
+                  <stop offset="0" stopColor="var(--eldec-amber)" stopOpacity=".95" />
+                  <stop offset="1" stopColor="var(--eldec-amber)" stopOpacity=".12" />
                 </linearGradient>
               </defs>
               <line className="dc-axis" x1="60" y1="180" x2="960" y2="180" />
@@ -344,10 +345,10 @@ export default function SolarMiniGrids() {
               <text className="dc-lbl" x="916" y="200">
                 22:00
               </text>
-              <text className="dc-lbl" x="360" y="40" fill="#F4A72A">
+              <text className="dc-lbl" x="360" y="40" fill="var(--eldec-amber)">
                 PV generation
               </text>
-              <text className="dc-lbl" x="700" y="138" fill="#5BC2A8">
+              <text className="dc-lbl" x="700" y="138" fill="var(--eldec-viz-mint-soft)">
                 Battery SoC
               </text>
             </svg>

@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
 
@@ -65,7 +65,101 @@
   </head>
 
   <body>
-    <div id="root"></div>
+    <!-- Crawlable fallback content. React replaces everything inside #root on mount,
+         so users never see this; search engines and no-JS clients do. -->
+    <div id="root">
+      <header>
+        <a href="/"><img src="/eldec-logo.png" alt="ELDEC Limited logo" width="120" height="60" /></a>
+        <nav aria-label="Main navigation">
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/services">Services</a></li>
+            <li><a href="/services/low-voltage-consultancy">Low Voltage Consultancy</a></li>
+            <li><a href="/services/solar-mini-grids">Solar Mini-Grids</a></li>
+            <li><a href="/services/battery-energy-storage">Battery Energy Storage</a></li>
+            <li><a href="/contact">Contact</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <main>
+        <section>
+          <h1>Electrical Engineering &amp; ELV Design Consultancy in Nairobi, Kenya</h1>
+          <p>
+            ELDEC Limited is a Nairobi-based electrical engineering consultancy delivering safe,
+            standards-compliant power solutions. We design, supervise and commission electrical
+            systems for commercial, industrial, institutional and off-grid projects across Kenya.
+          </p>
+          <p>
+            <a href="/contact">Request a free consultation</a> &middot;
+            <a href="/services">Explore our services</a>
+          </p>
+        </section>
+
+        <section>
+          <h2>Our Services</h2>
+          <article>
+            <h3>Electrical Design &amp; Consultancy</h3>
+            <p>
+              Load assessment, power distribution, low and medium voltage design, transformer and
+              switchgear design, earthing and lightning protection, lighting layouts, fire alarm
+              systems and solar and backup power design.
+            </p>
+          </article>
+          <article>
+            <h3>Installation &amp; Supervision</h3>
+            <p>
+              On-site supervision, inspection and testing, commissioning and certification,
+              project coordination and quality assurance for every installation.
+            </p>
+          </article>
+          <article>
+            <h3>Specialized Engineering</h3>
+            <p>
+              Tier 3 data centres, EV charging infrastructure, fuel and hazardous-area
+              installations, industrial plants, security facilities and off-grid solar systems.
+            </p>
+          </article>
+          <article>
+            <h3><a href="/services/low-voltage-consultancy">Low Voltage Consultancy</a></h3>
+            <p>Expert LV system design, compliance and advisory for buildings and industry.</p>
+          </article>
+          <article>
+            <h3><a href="/services/solar-mini-grids">Solar Mini-Grids</a></h3>
+            <p>Design of reliable solar mini-grids that bring clean power to remote communities.</p>
+          </article>
+          <article>
+            <h3><a href="/services/battery-energy-storage">Battery Energy Storage (BESS)</a></h3>
+            <p>Battery energy storage systems for backup, peak shaving and renewable integration.</p>
+          </article>
+        </section>
+
+        <section>
+          <h2>Why Choose ELDEC</h2>
+          <ul>
+            <li>Designs compliant with KS 662, the Energy Act 2019, BS 7671 and IEC/NFPA codes</li>
+            <li>Qualified engineers from concept through to certified handover</li>
+            <li>Experience in demanding environments: data centres, hazardous areas and off-grid sites</li>
+            <li>Electrical safety and installation training for site teams</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Contact ELDEC Limited</h2>
+          <address>
+            Timschack House, Ngong Road, Dagoretti, Nairobi, Kenya<br />
+            Phone: <a href="tel:+254721387121">+254 721 387 121</a><br />
+            Email: <a href="mailto:designs@eldecengineering.com">designs@eldecengineering.com</a>
+          </address>
+          <p><a href="/contact">Send us your project brief</a></p>
+        </section>
+      </main>
+
+      <footer>
+        <p>&copy; ELDEC Limited. Electrical engineering consultancy, Nairobi, Kenya.</p>
+      </footer>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

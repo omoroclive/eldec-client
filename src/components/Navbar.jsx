@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import logo from "../assets/logo/eldec-logo.png";
+import { MdCall, MdEmail, MdKeyboardArrowDown } from "react-icons/md";
 
 const navItems = [
   { label: "Home", to: "/" },
@@ -116,26 +117,14 @@ export default function Navbar() {
                     className={`relative flex items-center gap-1 font-sans text-sm tracking-wide uppercase px-4 py-2 whitespace-nowrap transition-colors duration-300 ${
                       isChildActive(item.children) ||
                       location.pathname === item.to
-                        ? "text-[#8B1A1A]"
-                        : "text-[#0D2137]/70 hover:text-[#8B1A1A]"
+                        ? "text-eldec-red"
+                        : "text-eldec-navy hover:text-eldec-red"
                     }`}
                   >
                     {item.label}
-                    <svg
-                      className={`w-3 h-3 transition-transform duration-300 ${servicesOpen ? "rotate-180" : ""}`}
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.5"
-                    >
-                      <path
-                        d="M6 9l6 6 6-6"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
+                    <MdKeyboardArrowDown className={`w-4 h-4 text-eldec-icon-strong transition-transform duration-300 ${servicesOpen ? "rotate-180" : ""}`} aria-hidden="true" />
                     <span
-                      className={`absolute bottom-0 left-4 right-4 h-[2px] bg-[#8B1A1A] transition-all duration-300 ${
+                      className={`absolute bottom-0 left-4 right-4 h-[2px] bg-eldec-red transition-all duration-300 ${
                         isChildActive(item.children) ||
                         location.pathname === item.to
                           ? "opacity-100 scale-x-100"
@@ -152,7 +141,7 @@ export default function Navbar() {
                         : "opacity-0 -translate-y-1 pointer-events-none"
                     }`}
                   >
-                    <div className="min-w-[220px] bg-white shadow-xl shadow-black/10 border border-[#0D2137]/5 py-2">
+                    <div className="min-w-[220px] bg-white shadow-xl shadow-black/10 border border-eldec-navy/5 py-2">
                       {item.children.map((child) => (
                         <NavLink
                           key={child.to}
@@ -161,8 +150,8 @@ export default function Navbar() {
                           className={({ isActive }) =>
                             `block font-sans text-sm tracking-wide px-5 py-2.5 transition-colors duration-200 ${
                               isActive
-                                ? "text-[#8B1A1A] bg-[#8B1A1A]/5"
-                                : "text-[#0D2137]/80 hover:text-[#8B1A1A] hover:bg-[#8B1A1A]/5"
+                                ? "text-eldec-red bg-eldec-red/5"
+                                : "text-eldec-navy hover:text-eldec-red hover:bg-eldec-red/5"
                             }`
                           }
                         >
@@ -180,8 +169,8 @@ export default function Navbar() {
                   className={({ isActive }) =>
                     `relative font-sans text-sm tracking-wide uppercase px-4 py-2 whitespace-nowrap transition-colors duration-300 ${
                       isActive
-                        ? "text-[#8B1A1A]"
-                        : "text-[#0D2137]/70 hover:text-[#8B1A1A]"
+                        ? "text-eldec-red"
+                        : "text-eldec-navy hover:text-eldec-red"
                     }`
                   }
                 >
@@ -189,7 +178,7 @@ export default function Navbar() {
                     <>
                       {item.label}
                       <span
-                        className={`absolute bottom-0 left-4 right-4 h-[2px] bg-[#8B1A1A] transition-all duration-300 ${
+                        className={`absolute bottom-0 left-4 right-4 h-[2px] bg-eldec-red transition-all duration-300 ${
                           isActive
                             ? "opacity-100 scale-x-100"
                             : "opacity-0 scale-x-0"
@@ -204,7 +193,7 @@ export default function Navbar() {
             {/* CTA button */}
             <NavLink
               to="/contact"
-              className="ml-3 font-sans text-sm tracking-wide uppercase bg-[#8B1A1A] text-white px-6 py-2.5 whitespace-nowrap transition-all duration-300 hover:bg-[#6e1515] hover:shadow-lg hover:shadow-[#8B1A1A]/30 active:scale-95"
+              className="ml-3 font-sans text-sm tracking-wide uppercase bg-eldec-red text-white px-6 py-2.5 whitespace-nowrap transition-all duration-300 hover:bg-eldec-red-dark hover:shadow-lg hover:shadow-eldec-red/30 active:scale-95"
             >
               Get a Quote
             </NavLink>
@@ -219,8 +208,8 @@ export default function Navbar() {
             <div
               className={`absolute inset-0 rounded-xl border-2 transition-all duration-500 ${
                 menuOpen
-                  ? "rotate-90 border-[#8B1A1A]"
-                  : "border-[#8B1A1A]/30 group-hover:border-[#8B1A1A]/60"
+                  ? "rotate-90 border-eldec-red"
+                  : "border-eldec-red/30 group-hover:border-eldec-red/60"
               }`}
             />
 
@@ -228,20 +217,20 @@ export default function Navbar() {
               <span
                 className={`block h-0.5 rounded-full transition-all duration-400 ease-in-out ${
                   menuOpen
-                    ? "rotate-45 translate-y-2 w-5 bg-[#8B1A1A]"
-                    : "w-5 bg-[#0D2137]"
+                    ? "rotate-45 translate-y-2 w-5 bg-eldec-red"
+                    : "w-5 bg-eldec-navy"
                 }`}
               />
               <span
                 className={`block h-0.5 rounded-full transition-all duration-400 ease-in-out ${
-                  menuOpen ? "opacity-0 w-0 bg-[#8B1A1A]" : "w-5 bg-[#0D2137]"
+                  menuOpen ? "opacity-0 w-0 bg-eldec-red" : "w-5 bg-eldec-navy"
                 }`}
               />
               <span
                 className={`block h-0.5 rounded-full transition-all duration-400 ease-in-out ${
                   menuOpen
-                    ? "-rotate-45 -translate-y-2 w-5 bg-[#8B1A1A]"
-                    : "w-3 ml-auto bg-[#0D2137]"
+                    ? "-rotate-45 -translate-y-2 w-5 bg-eldec-red"
+                    : "w-3 ml-auto bg-eldec-navy"
                 }`}
               />
             </div>
@@ -251,7 +240,7 @@ export default function Navbar() {
 
       {/* Mobile menu Dark Backdrop */}
       <div
-        className={`fixed inset-0 z-40 bg-[#0D2137]/40 backdrop-blur-sm transition-opacity duration-500 md:hidden ${
+        className={`fixed inset-0 z-40 bg-eldec-navy/40 backdrop-blur-sm transition-opacity duration-500 md:hidden ${
           menuOpen
             ? "opacity-100 pointer-events-auto"
             : "opacity-0 pointer-events-none"
@@ -261,7 +250,7 @@ export default function Navbar() {
 
       {/* Modern Slide-out Side Drawer */}
       <div
-        className={`fixed top-0 right-0 h-full w-[85%] max-w-sm bg-white z-40 shadow-[-10px_0_30px_rgba(0,0,0,0.1)] transform transition-transform duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] md:hidden pt-28 px-8 pb-8 flex flex-col ${
+        className={`fixed top-0 right-0 h-full w-[85%] max-w-sm bg-white z-40 shadow-[-10px_0_30px_rgb(var(--eldec-black-rgb)/0.1)] transform transition-transform duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] md:hidden pt-28 px-8 pb-8 flex flex-col ${
           menuOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
@@ -285,24 +274,12 @@ export default function Navbar() {
                   aria-expanded={mobileServicesOpen}
                   className={`w-full flex items-center justify-between font-heading text-2xl font-bold tracking-tight transition-colors duration-300 ${
                     isChildActive(item.children)
-                      ? "text-[#8B1A1A]"
-                      : "text-[#0D2137] hover:text-[#8B1A1A]"
+                      ? "text-eldec-red"
+                      : "text-eldec-navy hover:text-eldec-red"
                   }`}
                 >
                   {item.label}
-                  <svg
-                    className={`w-5 h-5 transition-transform duration-300 ${mobileServicesOpen ? "rotate-180" : ""}`}
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                  >
-                    <path
-                      d="M6 9l6 6 6-6"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
+                  <MdKeyboardArrowDown className={`w-6 h-6 text-eldec-icon-strong transition-transform duration-300 ${mobileServicesOpen ? "rotate-180" : ""}`} aria-hidden="true" />
                 </button>
 
                 <div
@@ -310,7 +287,7 @@ export default function Navbar() {
                     mobileServicesOpen ? "max-h-60 mt-3" : "max-h-0"
                   }`}
                 >
-                  <div className="flex flex-col gap-3 pl-4 border-l-2 border-[#8B1A1A]/20">
+                  <div className="flex flex-col gap-3 pl-4 border-l-2 border-eldec-red/20">
                     {item.children.map((child) => (
                       <NavLink
                         key={child.to}
@@ -319,8 +296,8 @@ export default function Navbar() {
                         className={({ isActive }) =>
                           `font-sans text-base tracking-wide transition-colors duration-300 ${
                             isActive
-                              ? "text-[#8B1A1A]"
-                              : "text-[#0D2137]/80 hover:text-[#8B1A1A]"
+                              ? "text-eldec-red"
+                              : "text-eldec-navy hover:text-eldec-red"
                           }`
                         }
                       >
@@ -339,8 +316,8 @@ export default function Navbar() {
                 className={({ isActive }) =>
                   `font-heading text-2xl font-bold tracking-tight transition-colors duration-300 ${
                     isActive
-                      ? "text-[#8B1A1A]"
-                      : "text-[#0D2137] hover:text-[#8B1A1A]"
+                      ? "text-eldec-red"
+                      : "text-eldec-navy hover:text-eldec-red"
                   }`
                 }
                 style={{
@@ -360,7 +337,7 @@ export default function Navbar() {
           <NavLink
             to="/contact"
             onClick={() => setMenuOpen(false)}
-            className="mt-4 font-sans text-sm tracking-widest uppercase bg-[#8B1A1A] text-white px-6 py-3.5 text-center transition-all duration-300 hover:bg-[#6e1515] shadow-md shadow-[#8B1A1A]/20"
+            className="mt-4 font-sans text-sm tracking-widest uppercase bg-eldec-red text-white px-6 py-3.5 text-center transition-all duration-300 hover:bg-eldec-red-dark shadow-md shadow-eldec-red/20"
             style={{
               transitionDelay: menuOpen
                 ? `${navItems.length * 100 + 100}ms`
@@ -378,7 +355,7 @@ export default function Navbar() {
 
         {/* Clean Contact Info at Bottom of Drawer */}
         <div
-          className="mt-8 pt-8 border-t border-gray-100"
+          className="mt-8 pt-8 border-t border-eldec-line"
           style={{
             transitionDelay: menuOpen ? "500ms" : "0ms",
             opacity: menuOpen ? 1 : 0,
@@ -390,28 +367,16 @@ export default function Navbar() {
           <div className="flex flex-col gap-4">
             <a
               href="mailto:designs@eldecengineering.com"
-              className="flex items-center gap-3 text-sm font-sans text-[#0D2137]/70 hover:text-[#8B1A1A] transition-colors break-all"
+              className="flex items-center gap-3 text-sm font-sans text-eldec-navy hover:text-eldec-red transition-colors break-all"
             >
-              <svg
-                className="w-5 h-5 shrink-0"
-                fill="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
-              </svg>
+              <span className="w-8 h-8 bg-eldec-icon-bg text-eldec-icon flex items-center justify-center shrink-0"><MdEmail className="w-4 h-4" /></span>
               designs@eldecengineering.com
             </a>
             <a
               href="tel:+254721387121"
-              className="flex items-center gap-3 text-sm font-sans text-[#0D2137]/70 hover:text-[#8B1A1A] transition-colors"
+              className="flex items-center gap-3 text-sm font-sans text-eldec-navy hover:text-eldec-red transition-colors"
             >
-              <svg
-                className="w-5 h-5 shrink-0"
-                fill="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
-              </svg>
+              <span className="w-8 h-8 bg-eldec-icon-bg text-eldec-icon flex items-center justify-center shrink-0"><MdCall className="w-4 h-4" /></span>
               +254 721 387 121
             </a>
           </div>

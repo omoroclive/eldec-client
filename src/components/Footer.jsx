@@ -1,4 +1,5 @@
 import { NavLink } from "react-router-dom";
+import { MdCall, MdEmail, MdLocationOn } from "react-icons/md";
 
 const quickLinks = [
   { label: "Home", to: "/" },
@@ -21,13 +22,13 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#0D2137] text-white relative overflow-hidden">
+    <footer className="bg-eldec-navy text-white relative overflow-hidden">
 
       {/* Top red accent line */}
-      <div className="h-1 w-full bg-[#8B1A1A]" />
+      <div className="h-1 w-full bg-eldec-red" />
 
       {/* Decorative background shapes */}
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#8B1A1A] opacity-5 rotate-12 translate-x-32 translate-y-32 rounded-full pointer-events-none" />
+      <div className="absolute bottom-0 right-0 w-96 h-96 bg-eldec-red opacity-5 rotate-12 translate-x-32 translate-y-32 rounded-full pointer-events-none" />
       <div className="absolute top-10 left-0 w-64 h-64 bg-white opacity-[0.02] -rotate-12 -translate-x-20 rounded-full pointer-events-none" />
 
       {/* Main footer grid */}
@@ -38,7 +39,7 @@ export default function Footer() {
           <div className="lg:col-span-1">
             <div className="mb-6">
               <NavLink to="/" className="inline-block group">
-                <h3 className="font-heading text-2xl font-bold text-white transition-colors duration-300 group-hover:text-[#F59E0B]">
+                <h3 className="font-heading text-2xl font-bold text-white transition-colors duration-300 group-hover:text-eldec-amber">
                   ELDEC Limited
                 </h3>
               </NavLink>
@@ -49,7 +50,7 @@ export default function Footer() {
               consultancy, installation and supervision across Africa and
               beyond.
             </p>
-            <div className="w-12 h-[2px] bg-[#8B1A1A]" />
+            <div className="w-12 h-[2px] bg-eldec-red" />
             <p className="font-sans text-white text-xs mt-4 tracking-wider uppercase">
               Incorporated in Kenya, 2025
             </p>
@@ -57,7 +58,7 @@ export default function Footer() {
 
           {/* Col 2 — Quick Links */}
           <div>
-            <h4 className="font-sans text-xs tracking-[0.2em] uppercase text-[#F59E0B] mb-6 font-medium">
+            <h4 className="font-sans text-xs tracking-[0.2em] uppercase text-eldec-amber mb-6 font-medium">
               Quick Links
             </h4>
             <ul className="space-y-3">
@@ -65,9 +66,9 @@ export default function Footer() {
                 <li key={to}>
                   <NavLink
                     to={to}
-                    className="font-body text-white text-sm hover:text-[#F59E0B] transition-colors duration-300 flex items-center gap-2 group"
+                    className="font-body text-white text-sm hover:text-eldec-amber transition-colors duration-300 flex items-center gap-2 group"
                   >
-                    <span className="w-4 h-[1px] bg-[#8B1A1A] group-hover:w-6 transition-all duration-300" />
+                    <span className="w-4 h-[1px] bg-eldec-red group-hover:w-6 transition-all duration-300" />
                     {label}
                   </NavLink>
                 </li>
@@ -77,13 +78,13 @@ export default function Footer() {
 
           {/* Col 3 — Services */}
           <div>
-            <h4 className="font-sans text-xs tracking-[0.2em] uppercase text-[#F59E0B] mb-6 font-medium">
+            <h4 className="font-sans text-xs tracking-[0.2em] uppercase text-eldec-amber mb-6 font-medium">
               Our Services
             </h4>
             <ul className="space-y-3">
               {services.map((s) => (
                 <li key={s} className="font-body text-white text-sm flex items-start gap-2">
-                  <span className="w-4 h-[1px] bg-[#8B1A1A] mt-[9px] flex-shrink-0" />
+                  <span className="w-4 h-[1px] bg-eldec-red mt-[9px] flex-shrink-0" />
                   {s}
                 </li>
               ))}
@@ -92,17 +93,15 @@ export default function Footer() {
 
           {/* Col 4 — Contact */}
           <div>
-            <h4 className="font-sans text-xs tracking-[0.2em] uppercase text-[#F59E0B] mb-6 font-medium">
+            <h4 className="font-sans text-xs tracking-[0.2em] uppercase text-eldec-amber mb-6 font-medium">
               Contact Us
             </h4>
             <ul className="space-y-5">
 
               {/* Location */}
               <li className="flex items-start gap-3">
-                <span className="text-[#8B1A1A] mt-0.5 flex-shrink-0">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
-                  </svg>
+                <span className="text-eldec-icon mt-0.5 flex-shrink-0">
+                  <MdLocationOn size={14} className="text-eldec-icon" />
                 </span>
                 <span className="font-body text-white text-sm leading-relaxed">
                   5th Floor Room 5A, Timschack House,<br />Ngong Road, Dagoretti
@@ -111,21 +110,19 @@ export default function Footer() {
 
               {/* Email 1 */}
               <li className="flex items-start gap-3">
-                <span className="text-[#8B1A1A] mt-0.5 flex-shrink-0">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
-                  </svg>
+                <span className="text-eldec-icon mt-0.5 flex-shrink-0">
+                  <MdEmail size={14} className="text-eldec-icon" />
                 </span>
                 <div className="flex flex-col gap-1.5">
                   <a
                     href="mailto:designs@eldecengineering.com"
-                    className="font-body text-white text-sm hover:text-[#F59E0B] transition-colors duration-300"
+                    className="font-body text-white text-sm hover:text-eldec-amber transition-colors duration-300"
                   >
                     designs@eldecengineering.com
                   </a>
                   <a
                     href="mailto:designs.eldec@gmail.com"
-                    className="font-body text-white text-sm hover:text-[#F59E0B] transition-colors duration-300"
+                    className="font-body text-white text-sm hover:text-eldec-amber transition-colors duration-300"
                   >
                     designs.eldec@gmail.com
                   </a>
@@ -134,14 +131,12 @@ export default function Footer() {
 
               {/* Phone */}
               <li className="flex items-start gap-3">
-                <span className="text-[#8B1A1A] mt-0.5 flex-shrink-0">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
-                  </svg>
+                <span className="text-eldec-icon mt-0.5 flex-shrink-0">
+                  <MdCall size={14} className="text-eldec-icon" />
                 </span>
                 <a
                   href="tel:+254721387121"
-                  className="font-body text-white text-sm hover:text-[#F59E0B] transition-colors duration-300"
+                  className="font-body text-white text-sm hover:text-eldec-amber transition-colors duration-300"
                 >
                   +254 721 387 121
                 </a>

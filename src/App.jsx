@@ -69,7 +69,7 @@ export default function App() {
 /* Simple 404 page */
 function NotFound() {
   return (
-    <main className="min-h-screen bg-[#0D2137] flex items-center justify-center px-6">
+    <main className="min-h-screen bg-eldec-navy flex items-center justify-center px-6">
       <SEO
         title="Page Not Found | ELDEC Limited"
         description="The page you're looking for doesn't exist."
@@ -77,18 +77,18 @@ function NotFound() {
         noindex
       />
       <div className="text-center">
-        <p className="font-sans text-xs tracking-[0.3em] uppercase text-[#F59E0B] mb-4">
+        <p className="font-sans text-xs tracking-[0.3em] uppercase text-eldec-amber mb-4">
           404 — Page Not Found
         </p>
         <h1 className="font-heading text-7xl lg:text-9xl font-bold text-white/10 mb-6">
           404
         </h1>
-        <p className="font-body text-white/50 text-lg mb-10">
+        <p className="font-body text-white/90 text-lg mb-10">
           The page you're looking for doesn't exist.
         </p>
         <a
           href="/"
-          className="font-sans text-sm tracking-widest uppercase bg-[#8B1A1A] text-white px-10 py-4 hover:bg-[#6e1515] transition-all duration-300"
+          className="font-sans text-sm tracking-widest uppercase bg-eldec-red text-white px-10 py-4 hover:bg-eldec-red-dark transition-all duration-300"
         >
           Back to Home
         </a>

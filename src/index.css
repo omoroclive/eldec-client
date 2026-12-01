@@ -1,4 +1,152 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+/* ══════════════════════════════════════════════════════════════
+   ELDEC DESIGN TOKENS — single source of truth.
+   Change a colour or font here and the whole site follows
+   (Tailwind classes, page <style> blocks, inline styles).
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  /* Brand colours (space-separated RGB so Tailwind opacity works) */
+  --eldec-red-rgb: 139 26 26;      /* primary accent  #8B1A1A */
+  --eldec-red-dark-rgb: 110 21 21; /* hover / pressed #6E1515 */
+  --eldec-red-light-rgb: 194 58 82;/* accent on dark  #C23A52 */
+  --eldec-navy-rgb: 13 33 55;      /* ink / dark bg   #0D2137 */
+  --eldec-amber-rgb: 245 158 11;   /* highlight       #F59E0B */
+  --eldec-light-rgb: 248 244 240;  /* cream surface   #F8F4F0 */
+  --eldec-green-rgb: 26 160 129;   /* "charge" data   #1AA081 */
+
+  --eldec-red: rgb(var(--eldec-red-rgb));
+  --eldec-red-dark: rgb(var(--eldec-red-dark-rgb));
+  --eldec-red-light: rgb(var(--eldec-red-light-rgb));
+  --eldec-navy: rgb(var(--eldec-navy-rgb));
+  --eldec-amber: rgb(var(--eldec-amber-rgb));
+  --eldec-light: rgb(var(--eldec-light-rgb));
+  --eldec-green: rgb(var(--eldec-green-rgb));
+  --eldec-white: #ffffff;
+
+  /* Icon colour — deliberately different from every text colour (navy / white / red / cream)
+     so icons never blend into copy. Icons sit on a navy tile or dark section. */
+  --eldec-icon-rgb: 52 211 153;   /* emerald — used by icons only, never by text */
+  --eldec-icon: rgb(var(--eldec-icon-rgb));
+  --eldec-icon-strong-rgb: 4 120 87;  /* same hue, darker — icons on light surfaces */
+  --eldec-icon-strong: rgb(var(--eldec-icon-strong-rgb));
+  --eldec-icon-bg: var(--eldec-navy);
+
+  /* Neutral surfaces & lines used by the service pages */
+  --eldec-paper: #fffdf6;
+  --eldec-line: #eadfcb;
+  --eldec-line-strong: #dbcdb4;
+  --eldec-muted: #5e6472;
+  --eldec-muted-soft: #8c8675;
+
+  /* Typography (loaded once in index.html) */
+  --font-heading: "Playfair Display", Georgia, serif;
+  --font-body: "Source Serif 4", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Extra base triplets */
+  --eldec-white-rgb: 255 255 255;
+  --eldec-black-rgb: 0 0 0;
+  --eldec-steel-rgb: 124 151 187;  /* diagrams / hairlines */
+  --eldec-paper-rgb: 255 253 246;
+  --eldec-white: rgb(var(--eldec-white-rgb));
+  --eldec-black: rgb(var(--eldec-black-rgb));
+  --eldec-steel: rgb(var(--eldec-steel-rgb));
+
+  /* Status, tag-pill and data-viz shades (formerly hard-coded in JSX) */
+  --eldec-success-rgb: 59 109 17;
+  --eldec-success: rgb(var(--eldec-success-rgb));
+  --eldec-success-soft-rgb: 234 243 222;
+  --eldec-success-soft: rgb(var(--eldec-success-soft-rgb));
+  --eldec-success-border-rgb: 151 196 89;
+  --eldec-success-border: rgb(var(--eldec-success-border-rgb));
+  --eldec-error-rgb: 163 45 45;
+  --eldec-error: rgb(var(--eldec-error-rgb));
+  --eldec-error-soft-rgb: 252 235 235;
+  --eldec-error-soft: rgb(var(--eldec-error-soft-rgb));
+  --eldec-error-border-rgb: 240 149 149;
+  --eldec-error-border: rgb(var(--eldec-error-border-rgb));
+  --eldec-tag-amber-bg-rgb: 250 238 218;
+  --eldec-tag-amber-bg: rgb(var(--eldec-tag-amber-bg-rgb));
+  --eldec-tag-amber-border-rgb: 250 199 117;
+  --eldec-tag-amber-border: rgb(var(--eldec-tag-amber-border-rgb));
+  --eldec-tag-amber-text-rgb: 99 56 6;
+  --eldec-tag-amber-text: rgb(var(--eldec-tag-amber-text-rgb));
+  --eldec-tag-blue-bg-rgb: 230 241 251;
+  --eldec-tag-blue-bg: rgb(var(--eldec-tag-blue-bg-rgb));
+  --eldec-tag-blue-border-rgb: 133 183 235;
+  --eldec-tag-blue-border: rgb(var(--eldec-tag-blue-border-rgb));
+  --eldec-tag-blue-text-rgb: 24 95 165;
+  --eldec-tag-blue-text: rgb(var(--eldec-tag-blue-text-rgb));
+  --eldec-tag-gray-bg-rgb: 241 239 232;
+  --eldec-tag-gray-bg: rgb(var(--eldec-tag-gray-bg-rgb));
+  --eldec-tag-gray-border-rgb: 180 178 169;
+  --eldec-tag-gray-border: rgb(var(--eldec-tag-gray-border-rgb));
+  --eldec-tag-gray-text-rgb: 95 94 90;
+  --eldec-tag-gray-text: rgb(var(--eldec-tag-gray-text-rgb));
+  --eldec-tag-pink-bg-rgb: 251 234 240;
+  --eldec-tag-pink-bg: rgb(var(--eldec-tag-pink-bg-rgb));
+  --eldec-tag-pink-border-rgb: 237 147 177;
+  --eldec-tag-pink-border: rgb(var(--eldec-tag-pink-border-rgb));
+  --eldec-tag-pink-text-rgb: 153 53 86;
+  --eldec-tag-pink-text: rgb(var(--eldec-tag-pink-text-rgb));
+  --eldec-tag-teal-bg-rgb: 225 245 238;
+  --eldec-tag-teal-bg: rgb(var(--eldec-tag-teal-bg-rgb));
+  --eldec-tag-teal-border-rgb: 93 202 165;
+  --eldec-tag-teal-border: rgb(var(--eldec-tag-teal-border-rgb));
+  --eldec-tag-teal-text-rgb: 15 110 86;
+  --eldec-tag-teal-text: rgb(var(--eldec-tag-teal-text-rgb));
+  --eldec-navy-deep-rgb: 10 25 41;
+  --eldec-navy-deep: rgb(var(--eldec-navy-deep-rgb));
+  --eldec-viz-green-ink-rgb: 6 35 29;
+  --eldec-viz-green-ink: rgb(var(--eldec-viz-green-ink-rgb));
+  --eldec-viz-alert-rgb: 224 73 44;
+  --eldec-viz-alert: rgb(var(--eldec-viz-alert-rgb));
+  --eldec-viz-alert-soft-rgb: 251 238 240;
+  --eldec-viz-alert-soft: rgb(var(--eldec-viz-alert-soft-rgb));
+  --eldec-viz-ok-rgb: 54 179 106;
+  --eldec-viz-ok: rgb(var(--eldec-viz-ok-rgb));
+  --eldec-viz-green-soft-rgb: 234 251 245;
+  --eldec-viz-green-soft: rgb(var(--eldec-viz-green-soft-rgb));
+  --eldec-viz-green-dark-rgb: 19 140 113;
+  --eldec-viz-green-dark: rgb(var(--eldec-viz-green-dark-rgb));
+  --eldec-viz-amber-dark-rgb: 197 133 31;
+  --eldec-viz-amber-dark: rgb(var(--eldec-viz-amber-dark-rgb));
+  --eldec-viz-mint-rgb: 73 216 186;
+  --eldec-viz-mint: rgb(var(--eldec-viz-mint-rgb));
+  --eldec-viz-mint-strong-rgb: 47 203 168;
+  --eldec-viz-mint-strong: rgb(var(--eldec-viz-mint-strong-rgb));
+  --eldec-viz-mint-soft-rgb: 91 194 168;
+  --eldec-viz-mint-soft: rgb(var(--eldec-viz-mint-soft-rgb));
+  --eldec-viz-navy-mid-rgb: 29 50 82;
+  --eldec-viz-navy-mid: rgb(var(--eldec-viz-navy-mid-rgb));
+  --eldec-viz-navy-deep-rgb: 19 35 60;
+  --eldec-viz-navy-deep: rgb(var(--eldec-viz-navy-deep-rgb));
+  --eldec-viz-sky-soft-rgb: 234 240 248;
+  --eldec-viz-sky-soft: rgb(var(--eldec-viz-sky-soft-rgb));
+  --eldec-viz-steel-soft-rgb: 183 196 214;
+  --eldec-viz-steel-soft: rgb(var(--eldec-viz-steel-soft-rgb));
+  --eldec-viz-steel-rgb: 143 163 188;
+  --eldec-viz-steel: rgb(var(--eldec-viz-steel-rgb));
+  --eldec-viz-steel-light-rgb: 174 188 207;
+  --eldec-viz-steel-light: rgb(var(--eldec-viz-steel-light-rgb));
+  --eldec-viz-steel-dark-rgb: 126 146 172;
+  --eldec-viz-steel-dark: rgb(var(--eldec-viz-steel-dark-rgb));
+  --eldec-viz-blue-line-rgb: 43 74 124;
+  --eldec-viz-blue-line: rgb(var(--eldec-viz-blue-line-rgb));
+  --eldec-viz-text-rgb: 63 71 87;
+  --eldec-viz-text: rgb(var(--eldec-viz-text-rgb));
+  --eldec-viz-text-faint-rgb: 122 129 148;
+  --eldec-viz-text-faint: rgb(var(--eldec-viz-text-faint-rgb));
+  --eldec-sky-top-rgb: 220 232 241;
+  --eldec-sky-top: rgb(var(--eldec-sky-top-rgb));
+  --eldec-sky-mid-rgb: 244 231 201;
+  --eldec-sky-mid: rgb(var(--eldec-sky-mid-rgb));
+  --eldec-sky-low-rgb: 251 224 180;
+  --eldec-sky-low: rgb(var(--eldec-sky-low-rgb));
+
+  /* Layout */
+  --container-max: 1280px;
+}
 
 @tailwind base;
 @tailwind components;
@@ -10,7 +158,7 @@
   }
 
   body {
-    @apply font-body text-[#0D2137] bg-[#F8F4F0];
+    @apply font-body text-eldec-navy bg-eldec-light;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }

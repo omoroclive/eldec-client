@@ -22,25 +22,25 @@ export default function BESS() {
 
     const modes = {
       peak: {
-        c: '#1AA081',
+        c: 'var(--eldec-green)',
         speed: 0.16,
         d: 'M30 90 C90 90 100 52 150 52 C210 52 220 90 270 90 C330 90 350 140 410 140 C450 140 470 90 480 90',
         t: 'Through the day the battery charges off-peak and discharges to shave the evening demand peak — cutting maximum-demand charges and deferring network upgrades.',
       },
       freq: {
-        c: '#E8A33D',
+        c: 'var(--eldec-amber)',
         speed: 0.5,
         freq: true,
         t: 'Sub-second charge and discharge around 50 Hz delivers fast frequency response — a high-power, low-energy duty that demands headroom and cycle endurance.',
       },
       arb: {
-        c: '#1AA081',
+        c: 'var(--eldec-green)',
         speed: 0.12,
         d: 'M30 90 C80 90 90 50 140 50 C180 50 190 90 230 90 C280 90 300 140 350 140 C400 140 420 90 480 90',
         t: 'The battery charges when energy is cheap and discharges when it is dear — a deeper, slower cycle sized for energy rather than peak power.',
       },
       backup: {
-        c: '#E8A33D',
+        c: 'var(--eldec-amber)',
         speed: 0.22,
         d: 'M30 90 H150 L150 138 C150 140 152 140 154 140 L300 140 C302 140 304 140 304 138 L304 90 H480',
         t: 'On loss of mains the system islands and sustains critical loads for the design duration — a single deep discharge sized to the outage, with black-start support.',
@@ -274,26 +274,26 @@ export default function BESS() {
       <div ref={rootRef} className="bess-page">
       <style>{`
         .bess-page {
-          --bg:#FBF6EC; --panel:#FFFFFF; --panel2:#FFFDF6;
-          --ink:#16243C; --muted:#5E6472; --muted2:#8C8675;
-          --line:#EADFCB; --line2:#DBCEB4;
-          --charge:#1AA081; --charge-soft:rgba(26,160,129,.14);
-          --amber:#E8A33D; --crimson:#C23A52; --crimson-deep:#9E1B32;
-          --serif:Cambria,"Cambria Math","Hoefler Text","Liberation Serif",Georgia,"Times New Roman",serif;
-          --mono:"IBM Plex Mono",ui-monospace,monospace; --eldec-orange:#EA7A1B;
-          --maxw:1200px;
+          --bg:var(--eldec-light); --panel:var(--eldec-white); --panel2:var(--eldec-paper);
+          --ink:var(--eldec-navy); --muted:var(--eldec-muted); --muted2:var(--eldec-muted-soft);
+          --line:var(--eldec-line); --line2:var(--eldec-line-strong);
+          --charge:var(--eldec-green); --charge-soft:rgb(var(--eldec-green-rgb)/.14);
+          --amber:var(--eldec-amber); --crimson:var(--eldec-red-light); --crimson-deep:var(--eldec-red);
+          --serif:var(--font-body);
+          --mono:var(--font-mono); --eldec-orange:var(--eldec-amber);
+          --maxw:var(--container-max);
           background:var(--bg);
           color:var(--ink);
           font-family:var(--serif);
           font-size:18px;
           line-height:1.62;
           -webkit-font-smoothing:antialiased;
-          background-image:repeating-linear-gradient(180deg,rgba(20,30,45,.025) 0 1px,transparent 1px 7px);
+          background-image:repeating-linear-gradient(180deg,rgb(var(--eldec-navy-rgb)/.025) 0 1px,transparent 1px 7px);
         }
         .bess-page *{box-sizing:border-box}
-        .bess-page ::selection{background:var(--charge);color:#06231d}
+        .bess-page ::selection{background:var(--charge);color:var(--eldec-viz-green-ink)}
         .bess-page .wrap{max-width:var(--maxw);margin:0 auto;padding:0 40px}
-        .bess-page h1,.bess-page h2,.bess-page h3{font-family:var(--serif);font-weight:700;line-height:1.08;margin:0;letter-spacing:-.005em}
+        .bess-page h1,.bess-page h2,.bess-page h3{font-family:var(--font-heading);font-weight:700;line-height:1.08;margin:0;letter-spacing:-.005em}
         .bess-page h1,.bess-page h2,.bess-page h3,.bess-page h4{text-transform:capitalize}
         .bess-page .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--charge);font-weight:600}
         .bess-page .mono{font-family:var(--mono)}
@@ -312,18 +312,18 @@ export default function BESS() {
 
         /* hero signature: battery + waveform + readouts */
         .bess-page .sig{background:linear-gradient(180deg,var(--panel),var(--bg));border:1px solid var(--line2);border-radius:12px;padding:24px;
-          box-shadow:0 22px 44px -28px rgba(120,90,30,.22)}
+          box-shadow:0 22px 44px -28px rgb(var(--eldec-navy-rgb)/.22)}
         .bess-page .sig__row{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
         .bess-page .battery{width:118px}
         .bess-page .bcase{fill:none;stroke:var(--muted2);stroke-width:2.5}
         .bess-page .bterm{fill:var(--muted2)}
-        .bess-page .bmod{stroke:rgba(20,30,45,.10);stroke-width:1.4}
-        .bess-page .bfill{fill:#E0492C;transform:scaleY(.12);transform-origin:50% 100%}
+        .bess-page .bmod{stroke:rgb(var(--eldec-navy-rgb)/.10);stroke-width:1.4}
+        .bess-page .bfill{fill:var(--eldec-viz-alert);transform:scaleY(.12);transform-origin:50% 100%}
 
         .bess-page .readouts{display:flex;flex-direction:column;gap:14px}
         .bess-page .ro{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px dashed var(--line2);padding-bottom:10px}
         .bess-page .ro .k{font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted2)}
-        .bess-page .ro .v{font-family:var(--serif);font-weight:700;font-size:26px}
+        .bess-page .ro .v{font-family:var(--font-heading);font-weight:700;font-size:26px}
         .bess-page .ro .v .u{font-size:13px;font-family:var(--mono);color:var(--muted);margin-left:3px}
         .bess-page .ro.soc .v{color:var(--charge)}
         .bess-page .ro.pw .v{color:var(--amber)}
@@ -381,10 +381,10 @@ export default function BESS() {
         @keyframes bessFlowR{to{stroke-dashoffset:-32}}
 
         /* safety */
-        .bess-page .safety{background:#FBEEF0;border-top:1px solid rgba(194,58,82,.3)}
+        .bess-page .safety{background:var(--eldec-viz-alert-soft);border-top:1px solid rgb(var(--eldec-red-light-rgb)/.3)}
         .bess-page .safety .eyebrow{color:var(--crimson)}
         .bess-page .prot{display:grid;grid-template-columns:1fr 1fr;gap:16px 40px;margin-top:24px}
-        .bess-page .prot .row{display:flex;gap:16px;padding:18px 0;border-top:1px solid rgba(194,58,82,.22)}
+        .bess-page .prot .row{display:flex;gap:16px;padding:18px 0;border-top:1px solid rgb(var(--eldec-red-light-rgb)/.22)}
         .bess-page .prot .num{font-family:var(--mono);font-size:13px;color:var(--crimson);min-width:46px;padding-top:3px}
         .bess-page .prot h3{font-size:19px;margin:0 0 6px}
         .bess-page .prot p{margin:0;color:var(--muted);font-size:15px}
@@ -412,6 +412,7 @@ export default function BESS() {
         .bess-page .reveal.in{opacity:1;transform:none}
 
         @media(max-width:900px){
+          .bess-page .ledger{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
           .bess-page .wrap{padding:0 22px}
           .bess-page .hero__grid{grid-template-columns:1fr;gap:34px}
           .bess-page .disp{grid-template-columns:1fr}
@@ -424,7 +425,7 @@ export default function BESS() {
 
         @media(prefers-reduced-motion:reduce){
           .bess-page *{animation:none!important;transition:none!important}
-          .bess-page .bfill{transform:scaleY(.78)!important;fill:#36B36A!important}
+          .bess-page .bfill{transform:scaleY(.78)!important;fill:var(--eldec-viz-ok)!important}
           .bess-page .wcurve{stroke-dashoffset:0}
           .bess-page .reveal{opacity:1;transform:none}
           .bess-page .ledger tr{opacity:1;transform:none}
@@ -434,34 +435,34 @@ export default function BESS() {
 
         /* battery + dispatch animations */
         .bess-page .bglow{opacity:.18;animation:bessBglow 3.6s ease-in-out infinite}
-        .bess-page .bbubbles circle{fill:#FFFFFF;opacity:0}
+        .bess-page .bbubbles circle{fill:var(--eldec-white);opacity:0}
         .bess-page .sig.in .bbubbles circle{animation:bessBrise 3.6s ease-in infinite}
         .bess-page .sig.in .bbubbles circle:nth-child(2){animation-duration:4.4s;animation-delay:.6s}
         .bess-page .sig.in .bbubbles circle:nth-child(3){animation-duration:3.2s;animation-delay:1.1s}
         .bess-page .sig.in .bbubbles circle:nth-child(4){animation-duration:4s;animation-delay:1.7s}
         .bess-page .sig.in .bbubbles circle:nth-child(5){animation-duration:3.9s;animation-delay:2.3s}
         .bess-page .sig.in .bbubbles circle:nth-child(6){animation-duration:4.6s;animation-delay:2.9s}
-        .bess-page .bbolt{fill:#EAFBF5;opacity:0}
+        .bess-page .bbolt{fill:var(--eldec-viz-green-soft);opacity:0}
         .bess-page .sig.in .bbolt{animation:bessBbolt 2.8s ease-in-out infinite}
         @keyframes bessBcharge{0%,100%{transform:scaleY(.78)}50%{transform:scaleY(.84)}}
         @keyframes bessBrise{0%{transform:translateY(0);opacity:0}12%{opacity:.85}80%{opacity:.6}100%{transform:translateY(-152px);opacity:0}}
         @keyframes bessBglow{0%,100%{opacity:.14}50%{opacity:.4}}
         @keyframes bessBbolt{0%,100%{opacity:0}44%,56%{opacity:.45}}
-        .bess-page .dvdot{filter:drop-shadow(0 0 5px rgba(26,160,129,.85))}
+        .bess-page .dvdot{filter:drop-shadow(0 0 5px rgb(var(--eldec-green-rgb)/.85))}
         .bess-page .arbonly,.bess-page .bkonly{opacity:0;transition:opacity .35s ease}
         .bess-page #dvSvg.m-arb .arbonly{opacity:1}
         .bess-page #dvSvg.m-backup .bkonly{opacity:1}
-        .bess-page .arb-buy{fill:rgba(26,160,129,.10)}
-        .bess-page .arb-sell{fill:rgba(232,163,61,.13)}
+        .bess-page .arb-buy{fill:rgb(var(--eldec-green-rgb)/.10)}
+        .bess-page .arb-sell{fill:rgb(var(--eldec-amber-rgb)/.13)}
         .bess-page .arb-lbl{font-family:var(--mono);font-size:10px;letter-spacing:.05em}
-        .bess-page .arb-lbl.buy{fill:#138C71}
-        .bess-page .arb-lbl.sell{fill:#C5851F}
+        .bess-page .arb-lbl.buy{fill:var(--eldec-viz-green-dark)}
+        .bess-page .arb-lbl.sell{fill:var(--eldec-viz-amber-dark)}
         .bess-page #dvSvg.m-arb .arb-buy{animation:bessArbB 2.6s ease-in-out infinite}
         .bess-page #dvSvg.m-arb .arb-sell{animation:bessArbS 2.6s ease-in-out 1.3s infinite}
-        .bess-page .bk-badge{fill:rgba(158,27,50,.10);stroke:#9E1B32;stroke-width:1}
-        .bess-page .bk-blink{fill:#C23A52}
+        .bess-page .bk-badge{fill:rgb(var(--eldec-red-rgb)/.10);stroke:var(--eldec-red);stroke-width:1}
+        .bess-page .bk-blink{fill:var(--eldec-red-light)}
         .bess-page #dvSvg.m-backup .bk-blink{animation:bessBkblink 1.1s steps(1,end) infinite}
-        .bess-page .bk-txt{font-family:var(--mono);font-size:9.5px;fill:#9E1B32;letter-spacing:.04em}
+        .bess-page .bk-txt{font-family:var(--mono);font-size:9.5px;fill:var(--eldec-red);letter-spacing:.04em}
         @keyframes bessBkblink{0%,49%{opacity:1}50%,100%{opacity:.12}}
         @keyframes bessArbB{0%,100%{opacity:.4}50%{opacity:1}}
         @keyframes bessArbS{0%,100%{opacity:.4}50%{opacity:1}}
@@ -502,12 +503,12 @@ export default function BESS() {
               <svg className="battery" viewBox="0 0 120 240" aria-hidden="true">
                 <defs>
                   <linearGradient id="gChg" x1="0" y1="1" x2="0" y2="0">
-                    <stop offset="0" stopColor="#1AA081" />
-                    <stop offset="1" stopColor="#49D8BA" />
+                    <stop offset="0" stopColor="var(--eldec-green)" />
+                    <stop offset="1" stopColor="var(--eldec-viz-mint)" />
                   </linearGradient>
                   <radialGradient id="gGlow">
-                    <stop offset="0" stopColor="#2FCBA8" stopOpacity=".6" />
-                    <stop offset="1" stopColor="#2FCBA8" stopOpacity="0" />
+                    <stop offset="0" stopColor="var(--eldec-viz-mint-strong)" stopOpacity=".6" />
+                    <stop offset="1" stopColor="var(--eldec-viz-mint-strong)" stopOpacity="0" />
                   </radialGradient>
                 </defs>
                 <ellipse className="bglow" cx="60" cy="128" rx="56" ry="96" fill="url(#gGlow)" />
@@ -666,10 +667,10 @@ export default function BESS() {
                   <path
                     id="dvCurve"
                     className="dvcurve"
-                    stroke="#1AA081"
+                    stroke="var(--eldec-green)"
                     d="M30 90 C90 90 100 52 150 52 C210 52 220 90 270 90 C330 90 350 140 410 140 C450 140 470 90 480 90"
                   />
-                  <circle id="dvDot" className="dvdot" cx="30" cy="90" r="4.5" fill="#1AA081" />
+                  <circle id="dvDot" className="dvdot" cx="30" cy="90" r="4.5" fill="var(--eldec-green)" />
                 </svg>
               </div>
               <p className="disp__desc" id="dispDesc">
@@ -774,16 +775,16 @@ export default function BESS() {
               <path className="fchg" d="M790 84 H565" />
               <path className="fdis" d="M190 116 H415" />
               <path className="fdis" d="M565 116 H790" />
-              <text className="fsub" x="300" y="78" textAnchor="middle" fill="#1AA081">
+              <text className="fsub" x="300" y="78" textAnchor="middle" fill="var(--eldec-green)">
                 ◄ charge
               </text>
-              <text className="fsub" x="300" y="138" textAnchor="middle" fill="#E8A33D">
+              <text className="fsub" x="300" y="138" textAnchor="middle" fill="var(--eldec-amber)">
                 discharge ►
               </text>
-              <text className="fsub" x="678" y="78" textAnchor="middle" fill="#1AA081">
+              <text className="fsub" x="678" y="78" textAnchor="middle" fill="var(--eldec-green)">
                 ◄ charge
               </text>
-              <text className="fsub" x="678" y="138" textAnchor="middle" fill="#E8A33D">
+              <text className="fsub" x="678" y="138" textAnchor="middle" fill="var(--eldec-amber)">
                 discharge ►
               </text>
             </svg>
