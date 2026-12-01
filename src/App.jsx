@@ -4,6 +4,8 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import SEO from "./components/SEO";
 import LocalBusinessSchema from "./components/LocalBusinessSchema";
+import { trackPageView } from "./analytics";
+import CookieConsent from "./components/CookieConsent";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Services from "./pages/Services";
@@ -17,6 +19,7 @@ function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
+    trackPageView(pathname);
   }, [pathname]);
   return null;
 }
@@ -62,6 +65,7 @@ export default function App() {
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />
+      <CookieConsent />
     </BrowserRouter>
   );
 }

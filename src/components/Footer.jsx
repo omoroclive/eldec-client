@@ -1,4 +1,6 @@
 import { NavLink } from "react-router-dom";
+import { analyticsEnabled } from "../analytics";
+import { OPEN_CONSENT_EVENT } from "./CookieConsent";
 import { MdCall, MdEmail, MdLocationOn } from "react-icons/md";
 
 const quickLinks = [
@@ -150,6 +152,15 @@ export default function Footer() {
         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="font-sans text-white text-xs tracking-wider">
             &copy; {year} ELDEC Limited. All rights reserved.
+            {analyticsEnabled && (
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new Event(OPEN_CONSENT_EVENT))}
+                className="ml-4 underline underline-offset-4 hover:text-eldec-amber transition-colors"
+              >
+                Cookie settings
+              </button>
+            )}
           </p>
           <p className="font-sans text-white text-xs tracking-wider uppercase">
             Electrical Engineering &middot; Consultancy &middot; Design &middot; Installation

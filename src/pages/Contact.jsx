@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
+import { trackEvent } from "../analytics";
 import imgHeroBg from "../assets/logo/contact.jpg";
 import SEO from "../components/SEO";
 import { MdAccessTime, MdArrowForward, MdAutorenew, MdCall, MdCheck, MdClose, MdDirections, MdEmail, MdLocationOn, MdOpenInNew, MdSecurity, MdSend } from "react-icons/md";
@@ -171,6 +172,7 @@ export default function Contact() {
 
       console.log("SUCCESS:", response);
       setStatus("success");
+      trackEvent("generate_lead", { method: "contact_form", enquiry_type: form.enquiryType || "unspecified" });
       setForm(initialForm);
     } catch (error) {
       console.error("EMAIL ERROR:", error);
